@@ -1,58 +1,57 @@
-.not-found{
-    display: grid;
-    position: relative;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  text-align: center;
+  min-height: 100vh; /* Centrar mejor en la pantalla */
 }
 
-.section-NotFound{
-    display: flex;
-    flex-direction: column;
-    flex-wrap: wrap;
-    align-content: center;
-    justify-content: center;
-    align-items: center;
-    font-size: x-large;
+.img-NotFound {
+  width: 30em;
+  height: 30em;
+  border-radius: 10px;
+  box-shadow: 1px 8px 12px hsl(301.85deg 17.47% 8.04% / 45%);
 }
-
-.img-NotFound{
-    display: flex;
-    width: 30em;
-    height: 30em;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    border-radius: 10px;
-    box-shadow: 1px 8px 12px hsl(301.85deg 17.47% 8.04% / 45%);
-}
-
 
 .itim-regular {
-    font-family: "Itim", cursive;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 1.5em;
-  }
+  font-family: "Itim", cursive;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 1.5em;
+}
 
-  .link{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px; /* Agregado para separar el botón de la imagen */
+  padding: 10px 20px;
+  background-color: #ff5a5f;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease-in-out;
+}
 
-  @media (max-width: 390px) {
-    .not-found {
+.link:hover {
+  background-color: #d94a4f;
+}
+
+/* Responsividad */
+@media (max-width: 390px) {
+  .not-found {
       font-size: 12px;
       padding: 1em;
-    }
+  }
 
-    .img-NotFound {
+  .img-NotFound {
       width: 20em;
       height: 20em;
-    }
-
-    .itim-regular {
-      font-size: 1.2em;
-    }
   }
+
+  .itim-regular {
+      font-size: 1.2em;
+  }
+}

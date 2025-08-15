@@ -1,13 +1,12 @@
-import Router from './routes/Router'
-
-import "../src/styles/global.css";
+import Router from './routes/Router';  
+import './styles/global.css';
 
 function App() {
   return (
-    <> 
-    <Router/>
+    <>
+      <Router />  {/* Esto ya renderiza todo lo necesario según las rutas definidas */}
     </>
-  )
+  );
 }
 
 export default App;

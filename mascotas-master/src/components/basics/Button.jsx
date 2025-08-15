@@ -10,4 +10,4 @@ Button.propTypes = {
     type : PropTypes.string.isRequired,
 }
 
-export default Button
+export default Button;

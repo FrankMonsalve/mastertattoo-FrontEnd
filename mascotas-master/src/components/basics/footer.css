@@ -5,14 +5,27 @@
     justify-content: center;
     background-color: #333;
     width: 100%;
-    height: fit-content;
+    /*height: fit-content;*/
+    min-height: 50px; /* o el valor que mejor se adapte */
+
     color:#ffbb00;  
     padding: 1em 0;
     font-size:calc(10px + 0.5vw);
     gap:1em;
+    margin-top: auto;
 }
+
+html, body {
+    height: 100%;
+  }
+  
+  body {
+    display: flex;
+    flex-direction: column;
+  }
     
-.footer-container h3, h4{
+.footer-container h3, 
+.footer-container h4 {
     margin: 0;
     padding: 0;
 }
