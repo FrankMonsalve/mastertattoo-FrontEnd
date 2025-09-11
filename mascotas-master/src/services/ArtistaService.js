@@ -45,6 +45,7 @@ export class ArtistaService {
       throw new Error('No se pudo eliminar el artista');
     }
   }
+  
 
   // Actualizar un artista existente
   async update(artista) {

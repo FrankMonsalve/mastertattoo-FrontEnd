@@ -6,6 +6,7 @@ import Layout from "../components/layouts/Layout";
 import Artistas from "../pages/ArtistaPage";
 import MyAcount from "../pages/MyAcount";
 import Register from "../pages/Register";
+import CarritoPage from "../pages/CarritoPage";
 
 import ClientesPage from "../pages/ClientesPage";
 import LoginCliente from "../pages/LoginCliente";
@@ -31,6 +32,7 @@ const Router = () => {
           <Route path="registrar-cliente" element={<FormularioCliente />} />
           <Route path="/servicios" element={<ServiciosPage />} />
           <Route path="citas" element={<CitasPage />} />
+          <Route path="carrito" element={<CarritoPage />} />
 
           
         </Route>

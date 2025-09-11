@@ -8,16 +8,24 @@ import { InputNumber } from "primereact/inputnumber";
 import { Toast } from "primereact/toast";
 
 import servicioService from "../services/ServicioService";
+import { useCarrito } from "../context/CarritoContext"; // ✅ Importar contexto
 
 export default function ServiciosPage() {
   const [servicios, setServicios] = useState([]);
   const [loading, setLoading] = useState(true);
   const [dialogVisible, setDialogVisible] = useState(false);
   const [editMode, setEditMode] = useState(false);
-  const [selectedServicio, setSelectedServicio] = useState({ nombre: "", descripcion: "", precio: null });
+  const [selectedServicio, setSelectedServicio] = useState({
+    nombre: "",
+    descripcion: "",
+    precio: null,
+  });
   const [saving, setSaving] = useState(false);
 
   const toast = useRef(null);
+
+  // ✅ Carrito
+  const { addToCarrito } = useCarrito();
 
   useEffect(() => {
     loadServicios();
@@ -33,7 +41,12 @@ export default function ServiciosPage() {
       })
       .catch(() => {
         setLoading(false);
-        toast.current.show({ severity: "error", summary: "Error", detail: "No se pudieron cargar los servicios", life: 3000 });
+        toast.current.show({
+          severity: "error",
+          summary: "Error",
+          detail: "No se pudieron cargar los servicios",
+          life: 3000,
+        });
       });
   };
 
@@ -51,11 +64,21 @@ export default function ServiciosPage() {
 
   const saveServicio = () => {
     if (!selectedServicio.nombre.trim()) {
-      toast.current.show({ severity: "warn", summary: "Atención", detail: "El nombre es obligatorio", life: 3000 });
+      toast.current.show({
+        severity: "warn",
+        summary: "Atención",
+        detail: "El nombre es obligatorio",
+        life: 3000,
+      });
       return;
     }
     if (selectedServicio.precio === null || selectedServicio.precio <= 0) {
-      toast.current.show({ severity: "warn", summary: "Atención", detail: "El precio debe ser mayor a cero", life: 3000 });
+      toast.current.show({
+        severity: "warn",
+        summary: "Atención",
+        detail: "El precio debe ser mayor a cero",
+        life: 3000,
+      });
       return;
     }
 
@@ -68,11 +91,21 @@ export default function ServiciosPage() {
     savePromise
       .then(() => {
         setDialogVisible(false);
-        toast.current.show({ severity: "success", summary: "Éxito", detail: "Servicio guardado", life: 3000 });
+        toast.current.show({
+          severity: "success",
+          summary: "Éxito",
+          detail: "Servicio guardado",
+          life: 3000,
+        });
         loadServicios();
       })
       .catch(() => {
-        toast.current.show({ severity: "error", summary: "Error", detail: "No se pudo guardar el servicio", life: 3000 });
+        toast.current.show({
+          severity: "error",
+          summary: "Error",
+          detail: "No se pudo guardar el servicio",
+          life: 3000,
+        });
       })
       .finally(() => {
         setSaving(false);
@@ -84,11 +117,21 @@ export default function ServiciosPage() {
       servicioService
         .deleteServicio(id)
         .then(() => {
-          toast.current.show({ severity: "success", summary: "Éxito", detail: "Servicio eliminado", life: 3000 });
+          toast.current.show({
+            severity: "success",
+            summary: "Éxito",
+            detail: "Servicio eliminado",
+            life: 3000,
+          });
           loadServicios();
         })
         .catch(() => {
-          toast.current.show({ severity: "error", summary: "Error", detail: "No se pudo eliminar el servicio", life: 3000 });
+          toast.current.show({
+            severity: "error",
+            summary: "Error",
+            detail: "No se pudo eliminar el servicio",
+            life: 3000,
+          });
         });
     }
   };
@@ -97,19 +140,63 @@ export default function ServiciosPage() {
     <div className="p-4">
       <Toast ref={toast} />
       <h2>Servicios</h2>
-      <Button label="Nuevo Servicio" icon="pi pi-plus" onClick={openNew} className="mb-3" disabled={saving} />
+      <Button
+        label="Nuevo Servicio"
+        icon="pi pi-plus"
+        onClick={openNew}
+        className="mb-3"
+        disabled={saving}
+      />
 
-      <DataTable value={servicios} loading={loading} paginator rows={5} dataKey="id">
+      <DataTable
+        value={servicios}
+        loading={loading}
+        paginator
+        rows={5}
+        dataKey="id"
+      >
         <Column field="id" header="ID" sortable />
         <Column field="nombre" header="Nombre" sortable />
         <Column field="descripcion" header="Descripción" />
-        <Column field="precio" header="Precio" body={(row) => row.precio.toLocaleString('es-CO', { style: 'currency', currency: 'COP' })} />
+        <Column
+          field="precio"
+          header="Precio"
+          body={(row) =>
+            row.precio.toLocaleString("es-CO", {
+              style: "currency",
+              currency: "COP",
+            })
+          }
+        />
         <Column
           header="Acciones"
           body={(rowData) => (
             <>
-              <Button icon="pi pi-pencil" rounded outlined className="mr-2" disabled={saving} onClick={() => editServicio(rowData)} />
-              <Button icon="pi pi-trash" rounded outlined severity="danger" disabled={saving} onClick={() => removeServicio(rowData.id)} />
+              <Button
+                icon="pi pi-pencil"
+                rounded
+                outlined
+                className="mr-2"
+                disabled={saving}
+                onClick={() => editServicio(rowData)}
+              />
+              <Button
+                icon="pi pi-trash"
+                rounded
+                outlined
+                severity="danger"
+                disabled={saving}
+                onClick={() => removeServicio(rowData.id)}
+              />
+              {/* ✅ Botón para agregar al carrito */}
+              <Button
+                icon="pi pi-shopping-cart"
+                rounded
+                outlined
+                severity="success"
+                className="ml-2"
+                onClick={() => addToCarrito(rowData)}
+              />
             </>
           )}
         />
@@ -121,8 +208,18 @@ export default function ServiciosPage() {
         onHide={() => setDialogVisible(false)}
         footer={
           <>
-            <Button label="Cancelar" icon="pi pi-times" onClick={() => setDialogVisible(false)} disabled={saving} />
-            <Button label="Guardar" icon="pi pi-check" onClick={saveServicio} disabled={saving} />
+            <Button
+              label="Cancelar"
+              icon="pi pi-times"
+              onClick={() => setDialogVisible(false)}
+              disabled={saving}
+            />
+            <Button
+              label="Guardar"
+              icon="pi pi-check"
+              onClick={saveServicio}
+              disabled={saving}
+            />
           </>
         }
       >
@@ -130,21 +227,33 @@ export default function ServiciosPage() {
           <label>Nombre</label>
           <InputText
             value={selectedServicio.nombre}
-            onChange={(e) => setSelectedServicio({ ...selectedServicio, nombre: e.target.value })}
+            onChange={(e) =>
+              setSelectedServicio({
+                ...selectedServicio,
+                nombre: e.target.value,
+              })
+            }
             disabled={saving}
           />
 
           <label>Descripción</label>
           <InputText
             value={selectedServicio.descripcion}
-            onChange={(e) => setSelectedServicio({ ...selectedServicio, descripcion: e.target.value })}
+            onChange={(e) =>
+              setSelectedServicio({
+                ...selectedServicio,
+                descripcion: e.target.value,
+              })
+            }
             disabled={saving}
           />
 
           <label>Precio</label>
           <InputNumber
             value={selectedServicio.precio}
-            onValueChange={(e) => setSelectedServicio({ ...selectedServicio, precio: e.value })}
+            onValueChange={(e) =>
+              setSelectedServicio({ ...selectedServicio, precio: e.value })
+            }
             mode="currency"
             currency="COP"
             locale="es-CO"
