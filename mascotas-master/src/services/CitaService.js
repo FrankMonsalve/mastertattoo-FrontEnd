@@ -2,7 +2,9 @@ import axios from "axios";
 
 export class CitaService {
   constructor() {
-    this.baseUrl = "http://localhost:8080/citas";
+    //this.baseUrl = "http://localhost:8080/citas";
+    // Ahora:
+    this.baseUrl = "https://mastertattoo-backend-1.onrender.com/citas";
   }
 
   getAll() {

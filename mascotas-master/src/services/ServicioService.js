@@ -2,7 +2,8 @@
 
 import axios from 'axios';
 
-const API_URL = 'http://localhost:8080/servicios';
+//const API_URL = 'http://localhost:8080/servicios';
+const API_URL = 'https://mastertattoo-backend-1.onrender.com/servicios';
 
 const getAllServicios = () => axios.get(API_URL);
 const getServicioById = (id) => axios.get(`${API_URL}/${id}`);

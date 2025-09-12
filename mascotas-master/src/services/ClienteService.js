@@ -2,7 +2,8 @@ import axios from "axios";
 
 export class ClienteService {
   constructor() {
-    this.baseUrl = "http://localhost:8080/cliente";
+    //this.baseUrl = "http://localhost:8080/cliente";
+    this.baseUrl = "https://mastertattoo-backend-1.onrender.com/cliente";
   }
 
   async getAll() {

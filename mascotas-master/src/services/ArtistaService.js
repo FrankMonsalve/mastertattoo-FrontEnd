@@ -2,7 +2,10 @@ import axios from 'axios';
 
 export class ArtistaService {
   constructor() {
-    this.baseUrl = 'http://localhost:8080/artista';
+    //antes
+    //this.baseUrl = 'http://localhost:8080/artista';
+    // Ahora, apunta al backend en Render:
+    this.baseUrl = 'https://mastertattoo-backend-1.onrender.com/artista';
   }
 
   // Obtener todos los artistas
