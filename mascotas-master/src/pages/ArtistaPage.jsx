@@ -12,7 +12,6 @@ function ArtistaPage() {
     
   );
 
-
 }
 
 export default ArtistaPage;
